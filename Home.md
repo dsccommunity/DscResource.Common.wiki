@@ -1,6 +1,6 @@
 # Welcome to the DscResource.Common wiki
 
-<sup>*DscResource.Common v0.13.0-preview0001*</sup>
+<sup>*DscResource.Common v0.13.0-preview0002*</sup>
 
 For documentation please see the [README.md](https://github.com/dsccommunity/DscResource.Common/blob/main/README.md)
 
