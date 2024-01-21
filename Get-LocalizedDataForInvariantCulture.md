@@ -123,9 +123,9 @@ and then save the .psd1 file for each UI culture in the directory with the UI cu
 
 For example, localize your user messages for the de-DE locale and format them in
 a hash table.
-Save the hash table in a \<ScriptName\>.psd1 file.
+Save the hash table in a <ScriptName>.psd1 file.
 Then create a de-DE
-subdirectory under the script directory, and save the de-DE \<ScriptName\>.psd1
+subdirectory under the script directory, and save the de-DE <ScriptName>.psd1
 file in the de-DE subdirectory.
 Repeat this method for each locale that you support.
 

@@ -40,31 +40,31 @@ user messages in the UI language of the current user.
 For more information
 about this and about the format of the .psd1 files, see about_Script_Internationalization.
 
-`\``mermaid
+```mermaid
 graph LR
 
-Argument{Parameter set?} --\>|"Only UICulture
+Argument{Parameter set?} -->|"Only UICulture
 (DefaultUICulture = en-US)"| UseUIC
-Argument --\>|"Only DefaultUICulture"| GetUIC[\[Get OS Culture]\]
-GetUIC --\> LCID127{"Is LCID = 127?\<br\>(in variant culture)"}
-Argument --\>|"Both UICulture and
+Argument -->|"Only DefaultUICulture"| GetUIC[\[Get OS Culture]\]
+GetUIC --> LCID127{"Is LCID = 127?<br>(in variant culture)"}
+Argument -->|"Both UICulture and
 DefaultUICulture"| UseUIC
-UseUIC[Use UICulture] --\> LCID127
-LCID127 --\>|"No"| SetUIC[\[Set UICulture]\]
-LCID127 --\>|"Yes"| UseDC[Use default culture]
-UseDC --\> SetUIC
-SetUIC --\> SearchFile[\[Find UICulture\<br\>localization file]\]
-SearchFile --\> FileExist
-FileExist{localization\<br\>file exist?} --\>|"No"| ParentCulture{Parent culture\<br\>exist?}
-ParentCulture --\>|"Yes"| UseParentC[Use parent culture]
-UseParentC --\> SetUIC
-ParentCulture --\>|"No"| EvalDefaultC{Evaluate\<br\>default\>br\>culture?}
-EvalDefaultC --\>|"Yes"| UseDC
-EvalDefaultC --\>|"No"| EvalStillLCID127{Still invariant?}
-FileExist --\>|"Yes"| EvalStillLCID127
-EvalStillLCID127 --\>|"Yes, Use Get-LocalizedDataForInvariantCulture"| GetFile[\[Get localization strings]\]
-EvalStillLCID127 --\>|"No, Use Import-LocalizedData"| GetFile
-`\``
+UseUIC[Use UICulture] --> LCID127
+LCID127 -->|"No"| SetUIC[\[Set UICulture]\]
+LCID127 -->|"Yes"| UseDC[Use default culture]
+UseDC --> SetUIC
+SetUIC --> SearchFile[\[Find UICulture<br>localization file]\]
+SearchFile --> FileExist
+FileExist{localization<br>file exist?} -->|"No"| ParentCulture{Parent culture<br>exist?}
+ParentCulture -->|"Yes"| UseParentC[Use parent culture]
+UseParentC --> SetUIC
+ParentCulture -->|"No"| EvalDefaultC{Evaluate<br>default>br>culture?}
+EvalDefaultC -->|"Yes"| UseDC
+EvalDefaultC -->|"No"| EvalStillLCID127{Still invariant?}
+FileExist -->|"Yes"| EvalStillLCID127
+EvalStillLCID127 -->|"Yes, Use Get-LocalizedDataForInvariantCulture"| GetFile[\[Get localization strings]\]
+EvalStillLCID127 -->|"No, Use Import-LocalizedData"| GetFile
+```
 
 ## EXAMPLES
 
@@ -236,7 +236,7 @@ Accept wildcard characters: False
 Specifies an alternate UI culture.
 The default is the value of the $PsUICulture
 automatic variable.
-Enter a UI culture in \<language\>-\<region\> format, such as
+Enter a UI culture in <language>-<region> format, such as
 en-US, de-DE, or ar-SA.
 
 The value of the UICulture parameter determines the language-specific subdirectory
@@ -284,9 +284,9 @@ culture name.
 
 For example, localize your user messages for the de-DE locale and format them in
 a hash table.
-Save the hash table in a \<ScriptName\>.psd1 file.
+Save the hash table in a <ScriptName>.psd1 file.
 Then create a de-DE
-subdirectory under the script directory, and save the de-DE \<ScriptName\>.psd1
+subdirectory under the script directory, and save the de-DE <ScriptName>.psd1
 file in the de-DE subdirectory.
 Repeat this method for each locale that you support.
 
@@ -327,7 +327,7 @@ module script file (.psm1).
 It will automatically look for a file in the folder for the current UI
 culture, or default to the UI culture folder 'en-US'.
 
-The localized strings file can be named either `\<ScriptFileName\>.psd1`,
+The localized strings file can be named either `<ScriptFileName>.psd1`,
 e.g.
 `DSC_MyResource.psd1`, or suffixed with `strings`, e.g.
 `DSC_MyResource.strings.psd1`.
