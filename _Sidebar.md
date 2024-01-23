@@ -20,6 +20,7 @@
 - [Get-PSModulePath](Get-PSModulePath)
 - [Get-TemporaryFolder](Get-TemporaryFolder)
 - [New-ArgumentException](New-ArgumentException)
+- [New-ErrorRecord](New-ErrorRecord)
 - [New-Exception](New-Exception)
 - [New-InvalidDataException](New-InvalidDataException)
 - [New-InvalidOperationException](New-InvalidOperationException)

@@ -85,7 +85,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### None
-### System.Management.Automation.ErrorRecord
+### System.ArgumentException
 ## NOTES
 
 ## RELATED LINKS
