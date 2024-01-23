@@ -1,16 +1,17 @@
 # New-InvalidOperationException
 
 ## SYNOPSIS
-Creates and throws an invalid operation exception.
+Creates and throws or returns an invalid operation exception.
 
 ## SYNTAX
 
 ```
-New-InvalidOperationException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [<CommonParameters>]
+New-InvalidOperationException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [-PassThru]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Creates and throws an invalid operation exception.
+Creates and throws or returns an invalid operation exception.
 
 ## EXAMPLES
 
@@ -28,6 +29,13 @@ catch
 
 Creates and throws an invalid operation exception with the message 'My error message'
 and includes the exception that caused this terminating error.
+
+### EXAMPLE 2
+```
+$errorRecord = New-InvalidOperationException -Message 'My error message' -PassThru
+```
+
+Creates and returns an invalid operation exception with the message 'My error message'.
 
 ## PARAMETERS
 
@@ -61,6 +69,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -PassThru
+If specified, returns the error record instead of throwing it.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
@@ -68,7 +91,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### None
+### None. If the PassThru parameter is not specified the command throws an error record.
+### System.InvalidOperationException. If the PassThru parameter is specified the command returns an error record.
 ## NOTES
 
 ## RELATED LINKS

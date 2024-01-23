@@ -22,7 +22,7 @@ try
 }
 catch
 {
-    New-ObjectNotFoundException -Message 'COuld not get files' -ErrorRecord $_
+    New-ObjectNotFoundException -Message 'Could not get files' -ErrorRecord $_
 }
 ```
 

@@ -6,7 +6,7 @@ Creates and throws an invalid data exception.
 ## SYNTAX
 
 ```
-New-InvalidDataException [-ErrorId] <String> [-ErrorMessage] <String> [<CommonParameters>]
+New-InvalidDataException [-ErrorId] <String> [-Message] <String> [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -16,7 +16,7 @@ Creates and throws an invalid data exception.
 
 ### EXAMPLE 1
 ```
-New-InvalidDataException -ErrorId 'InvalidDataError' -ErrorMessage 'My error message'
+New-InvalidDataException -ErrorId 'InvalidDataError' -Message 'My error message'
 ```
 
 Creates and throws an invalid data exception with the error id 'InvalidDataError'
@@ -39,13 +39,13 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ErrorMessage
+### -Message
 The error message to assign to the exception.
 
 ```yaml
 Type: String
 Parameter Sets: (All)
-Aliases:
+Aliases: ErrorMessage
 
 Required: True
 Position: 2

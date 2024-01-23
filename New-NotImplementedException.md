@@ -1,16 +1,16 @@
 # New-NotImplementedException
 
 ## SYNOPSIS
-Creates and throws an not implemented exception.
+Creates and throws or returns an not implemented exception.
 
 ## SYNTAX
 
 ```
-New-NotImplementedException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [<CommonParameters>]
+New-NotImplementedException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [-PassThru] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Creates and throws an not implemented exception.
+Creates and throws or returns an not implemented exception.
 
 ## EXAMPLES
 
@@ -23,7 +23,15 @@ if ($notImplementedFeature)
 ```
 
 Creates and throws an not implemented exception with the message 'This feature
-is not implemented yet'
+is not implemented yet'.
+
+### EXAMPLE 2
+```
+$errorRecord = New-NotImplementedException -Message 'This feature is not implemented yet' -PassThru
+```
+
+Creates and returns an not implemented exception with the message 'This feature
+is not implemented yet'.
 
 ## PARAMETERS
 
@@ -57,6 +65,21 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -PassThru
+If specified, returns the error record instead of throwing it.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
@@ -65,6 +88,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### None
+### System.NotImplementedException
 ## NOTES
 
 ## RELATED LINKS
