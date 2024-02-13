@@ -6,7 +6,8 @@ Creates and throws an invalid result exception.
 ## SYNTAX
 
 ```
-New-InvalidResultException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [<CommonParameters>]
+New-InvalidResultException [-Message] <String> [[-ErrorRecord] <ErrorRecord>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -83,5 +84,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

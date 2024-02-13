@@ -6,7 +6,8 @@ Creates and throws or returns an invalid argument exception.
 ## SYNTAX
 
 ```
-New-ArgumentException [-Message] <String> [-ArgumentName] <String> [-PassThru] [<CommonParameters>]
+New-ArgumentException [-Message] <String> [-ArgumentName] <String> [-PassThru]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -89,5 +90,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

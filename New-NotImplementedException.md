@@ -6,7 +6,8 @@ Creates and throws or returns an not implemented exception.
 ## SYNTAX
 
 ```
-New-NotImplementedException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [-PassThru] [<CommonParameters>]
+New-NotImplementedException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [-PassThru]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -92,5 +93,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

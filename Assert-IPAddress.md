@@ -7,7 +7,8 @@ the IP Address against an Address Family.
 ## SYNTAX
 
 ```
-Assert-IPAddress [[-AddressFamily] <String>] [-Address] <String> [<CommonParameters>]
+Assert-IPAddress [[-AddressFamily] <String>] [-Address] <String> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -89,5 +90,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

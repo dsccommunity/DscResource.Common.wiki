@@ -13,7 +13,8 @@ New-ErrorRecord -Exception <Exception> -ErrorCategory <ErrorCategory> [-TargetOb
 
 ### ErrorRecord
 ```
-New-ErrorRecord -ErrorRecord <ErrorRecord> -Exception <Exception> [<CommonParameters>]
+New-ErrorRecord -ErrorRecord <ErrorRecord> -Exception <Exception> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -166,5 +167,6 @@ If the 'ErrorRecord' parameter set is used, the function creates a new ErrorReco
 If the 'Exception' parameter set is used, the function creates a new ErrorRecord based on an exception, an error category, a target object, and an error ID.
 
 ## RELATED LINKS
+
 
 

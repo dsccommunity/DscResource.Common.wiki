@@ -7,12 +7,17 @@ import the module.
 ## SYNTAX
 
 ```
-Assert-Module [-ModuleName] <String> [-ImportModule] [-Force] [<CommonParameters>]
+Assert-Module [-ModuleName] <String> [-ImportModule] [-Force] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 Assert if the specific module is available to be imported and optionally
 import the module.
+If the module is not available an exception will be
+thrown.
+
+See also `Test-ModuleExist`.
 
 ## EXAMPLES
 
@@ -104,5 +109,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

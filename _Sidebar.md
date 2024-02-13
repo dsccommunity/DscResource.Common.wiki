@@ -35,3 +35,4 @@
 - [Test-DscProperty](Test-DscProperty)
 - [Test-IsNanoServer](Test-IsNanoServer)
 - [Test-IsNumericType](Test-IsNumericType)
+- [Test-ModuleExist](Test-ModuleExist)

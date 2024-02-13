@@ -6,7 +6,8 @@ Creates and throws an invalid data exception.
 ## SYNTAX
 
 ```
-New-InvalidDataException [-ErrorId] <String> [-Message] <String> [<CommonParameters>]
+New-InvalidDataException [-ErrorId] <String> [-Message] <String> 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -65,5 +66,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

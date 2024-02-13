@@ -6,7 +6,8 @@ Creates and returns an exception.
 ## SYNTAX
 
 ```
-New-Exception [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [<CommonParameters>]
+New-Exception [-Message] <String> [[-ErrorRecord] <ErrorRecord>] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -80,5 +81,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

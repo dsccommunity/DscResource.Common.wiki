@@ -6,7 +6,8 @@ Creates and throws an object not found exception.
 ## SYNTAX
 
 ```
-New-ObjectNotFoundException [-Message] <String> [[-ErrorRecord] <ErrorRecord>] [<CommonParameters>]
+New-ObjectNotFoundException [-Message] <String> [[-ErrorRecord] <ErrorRecord>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -73,5 +74,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

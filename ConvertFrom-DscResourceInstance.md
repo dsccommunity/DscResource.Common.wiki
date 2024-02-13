@@ -6,7 +6,8 @@ Convert any object to hashtable.
 ## SYNTAX
 
 ```
-ConvertFrom-DscResourceInstance [-InputObject] <PSObject> [[-OutputFormat] <String>] [<CommonParameters>]
+ConvertFrom-DscResourceInstance [-InputObject] <PSObject> [[-OutputFormat] <String>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -86,5 +87,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

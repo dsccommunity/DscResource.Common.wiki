@@ -8,12 +8,14 @@ wide.
 
 ### Default (Default)
 ```
-Set-PSModulePath -Path <String> [-Machine] [-PassThru] [<CommonParameters>]
+Set-PSModulePath -Path <String> [-Machine] [-PassThru] 
+ [<CommonParameters>]
 ```
 
 ### TargetParameters
 ```
-Set-PSModulePath -FromTarget <String> -ToTarget <String> [-PassThru] [<CommonParameters>]
+Set-PSModulePath -FromTarget <String> -ToTarget <String> [-PassThru] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -136,5 +138,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 

@@ -8,7 +8,8 @@ that is specified or that is selected for the operating system.
 
 ```
 Get-LocalizedData [[-BindingVariable] <String>] [[-UICulture] <String>] [-BaseDirectory <String>]
- [-FileName <String>] [-SupportedCommand <String[]>] [[-DefaultUICulture] <String>] [<CommonParameters>]
+ [-FileName <String>] [-SupportedCommand <String[]>] [[-DefaultUICulture] <String>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -336,5 +337,6 @@ Read more about localization in the section [Localization](https://dsccommunity.
 in the DSC Community style guideline.
 
 ## RELATED LINKS
+
 
 

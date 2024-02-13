@@ -6,7 +6,8 @@ Returns the value from an environment variable from a specified target.
 ## SYNTAX
 
 ```
-Get-EnvironmentVariable [-Name] <String> [[-FromTarget] <String>] [<CommonParameters>]
+Get-EnvironmentVariable [-Name] <String> [[-FromTarget] <String>] 
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -75,5 +76,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
 
 
