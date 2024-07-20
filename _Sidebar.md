@@ -19,6 +19,7 @@
 - [Get-LocalizedDataForInvariantCulture](Get-LocalizedDataForInvariantCulture)
 - [Get-PSModulePath](Get-PSModulePath)
 - [Get-TemporaryFolder](Get-TemporaryFolder)
+- [Get-UserName](Get-UserName)
 - [New-ArgumentException](New-ArgumentException)
 - [New-ErrorRecord](New-ErrorRecord)
 - [New-Exception](New-Exception)
