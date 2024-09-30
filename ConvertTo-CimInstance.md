@@ -6,7 +6,8 @@ Converts a hashtable into a CimInstance array.
 ## SYNTAX
 
 ```
-ConvertTo-CimInstance -Hashtable <Hashtable> [<CommonParameters>]
+ConvertTo-CimInstance [-Hashtable] <Hashtable> [[-ClassName] <String>] [[-Namespace] <String>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -31,6 +32,23 @@ This example returns an CimInstance with the provided hashtable values.
 
 ## PARAMETERS
 
+### -ClassName
+The ClassName of the CimInstance to create.
+
+Default value is to 'MSFT_KeyValuePair'.
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: MSFT_KeyValuePair
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Hashtable
 A hashtable with the values to convert.
 
@@ -40,9 +58,26 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
-Position: Named
+Position: 1
 Default value: None
 Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -Namespace
+The Namespace of the CimInstance to create.
+
+Default value is to 'root/microsoft/Windows/DesiredStateConfiguration'.
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 3
+Default value: Root/microsoft/Windows/DesiredStateConfiguration
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
