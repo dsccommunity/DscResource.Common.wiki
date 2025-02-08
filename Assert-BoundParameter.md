@@ -15,7 +15,8 @@ Assert-BoundParameter -BoundParameterList <Hashtable> -MutuallyExclusiveList1 <S
 ### RequiredParameter
 ```
 Assert-BoundParameter -BoundParameterList <Hashtable> -RequiredParameter <String[]>
- [-IfParameterPresent <String[]>] [<CommonParameters>]
+ [-RequiredBehavior <BoundParameterBehavior>] [-IfParameterPresent <String[]>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -74,6 +75,13 @@ Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter 
 
 Throws an exception if the parameter 'Property1' is specified and either
 of the required parameters are not.
+
+### EXAMPLE 4
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('PBStartPortRange', 'PBEndPortRange') -RequiredBehavior 'AtLeastOnce'
+```
+
+Throws an exception if at least one of the two parameters are not specified.
 
 ## PARAMETERS
 
@@ -140,6 +148,22 @@ Aliases:
 Required: True
 Position: Named
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RequiredBehavior
+Whether RequiredParameter requires all or at least one parameter to be present.
+
+```yaml
+Type: BoundParameterBehavior
+Parameter Sets: RequiredParameter
+Aliases:
+Accepted values: All, Any
+
+Required: False
+Position: Named
+Default value: All
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
