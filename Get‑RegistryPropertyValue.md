@@ -29,6 +29,14 @@ Get-RegistryPropertyValue -Path 'HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server\I
 Returns the value of the property RS at the specified path, and throws an
 exception if either that path or the name does not exist.
 
+### EXAMPLE 3
+```
+Get-RegistryPropertyValue -Path 'HKCU:\SOFTWARE\Microsoft\Wisp\Touch' -Name 'Friction' -ErrorAction 'SilentlyContinue'
+```
+
+Returns the value of the property Friction at the specified path, and
+suppresses any errors that may occur if the path or the name does not exist.
+
 ## PARAMETERS
 
 ### -Name
