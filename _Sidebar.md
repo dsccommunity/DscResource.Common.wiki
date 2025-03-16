@@ -12,6 +12,7 @@
 - [ConvertTo-CimInstance](ConvertTo‑CimInstance)
 - [ConvertTo-HashTable](ConvertTo‑HashTable)
 - [Find-Certificate](Find‑Certificate)
+- [Format-Path](Format‑Path)
 - [Get-ComputerName](Get‑ComputerName)
 - [Get-DscProperty](Get‑DscProperty)
 - [Get-EnvironmentVariable](Get‑EnvironmentVariable)
