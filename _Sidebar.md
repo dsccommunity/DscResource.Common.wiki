@@ -16,6 +16,7 @@
 - [Get-ComputerName](Get‑ComputerName)
 - [Get-DscProperty](Get‑DscProperty)
 - [Get-EnvironmentVariable](Get‑EnvironmentVariable)
+- [Get-FileProductVersion](Get‑FileProductVersion)
 - [Get-LocalizedData](Get‑LocalizedData)
 - [Get-LocalizedDataForInvariantCulture](Get‑LocalizedDataForInvariantCulture)
 - [Get-PSModulePath](Get‑PSModulePath)
