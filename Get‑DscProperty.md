@@ -3,9 +3,16 @@ Returns DSC resource properties that is part of a class-based DSC resource.
 
 ## SYNTAX
 
+### Default (Default)
 ```
-Get-DscProperty [-InputObject] <PSObject> [[-Name] <String[]>] [[-ExcludeName] <String[]>]
- [[-Attribute] <String[]>] [-HasValue] [<CommonParameters>]
+Get-DscProperty -InputObject <PSObject> [-Name <String[]>] [-ExcludeName <String[]>] [-Attribute <String[]>]
+ [<CommonParameters>]
+```
+
+### HasValue
+```
+Get-DscProperty -InputObject <PSObject> [-Name <String[]>] [-ExcludeName <String[]>] [-Attribute <String[]>]
+ [-HasValue] [-IgnoreZeroEnumValue] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -51,6 +58,14 @@ Get-DscProperty -InputObject $this -Attribute @('Optional') -HasValue
 Returns the DSC resource properties that has the specified attributes and
 has a non-null value assigned.
 
+### EXAMPLE 6
+```
+Get-DscProperty -InputObject $this -Attribute @('Optional') -HasValue -IgnoreZeroEnumValue
+```
+
+Returns the DSC resource properties that has the specified attributes and
+has a non-null value assigned, and any Enum properties that has a non-zero value.
+
 ## PARAMETERS
 
 ### -Attribute
@@ -64,7 +79,7 @@ Parameter Sets: (All)
 Aliases: Type
 
 Required: False
-Position: 4
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -79,7 +94,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 3
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -92,7 +107,22 @@ assigned or not.
 
 ```yaml
 Type: SwitchParameter
-Parameter Sets: (All)
+Parameter Sets: HasValue
+Aliases:
+
+Required: True
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IgnoreZeroEnumValue
+Specifies to return only Enum properties that has been assigned a non zero value.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: HasValue
 Aliases:
 
 Required: False
@@ -111,7 +141,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
@@ -128,7 +158,7 @@ Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 2
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
