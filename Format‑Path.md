@@ -5,7 +5,7 @@ Normalizes a file system path.
 
 ```
 Format-Path [-Path] <String> [-EnsureDriveLetterRoot] [-NoTrailingDirectorySeparator]
- [<CommonParameters>]
+ [-ExpandEnvironmentVariable] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -80,6 +80,13 @@ Format-Path -Path '/var/log/' -NoTrailingDirectorySeparator
 Returns '/var/log' on Linux/macOS or '\var\log' on Windows.
 Unix-style absolute paths are normalized to use the system's directory separator.
 
+### EXAMPLE 8
+```
+Format-Path -Path '%WinDir%\SubFolder' -ExpandEnvironmentVariable
+```
+
+Returns the path with the environment variable expanded, e.g., 'C:\Windows\SubFolder'
+
 ## PARAMETERS
 
 ### -EnsureDriveLetterRoot
@@ -87,6 +94,23 @@ When specified, adds a trailing backslash to paths that consist of only a
 drive letter (e.g., 'C:' becomes 'C:\').
 This parameter takes precedence
 over NoTrailingDirectorySeparator for drive letter paths.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ExpandEnvironmentVariable
+Replaces the name of each environment variable embedded in the specified string
+with the string equivalent of the value of the variable.
+Each environment variable must be quoted with the percent sign character (%).
 
 ```yaml
 Type: SwitchParameter
