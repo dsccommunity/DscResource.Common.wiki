@@ -7,21 +7,28 @@ mutually exclusive lists.
 ### MutuallyExclusiveParameters
 ```
 Assert-BoundParameter -BoundParameterList <Hashtable> -MutuallyExclusiveList1 <String[]>
- -MutuallyExclusiveList2 <String[]> [<CommonParameters>]
+ -MutuallyExclusiveList2 <String[]> [-IfEqualParameterList <Hashtable>] 
+ [<CommonParameters>]
 ```
 
 ### RequiredParameter
 ```
 Assert-BoundParameter -BoundParameterList <Hashtable> -RequiredParameter <String[]>
  [-RequiredBehavior <BoundParameterBehavior>] [-IfParameterPresent <String[]>]
- [<CommonParameters>]
+ [-IfEqualParameterList <Hashtable>] [<CommonParameters>]
+```
+
+### AtLeastOne
+```
+Assert-BoundParameter -BoundParameterList <Hashtable> [-IfEqualParameterList <Hashtable>]
+ -AtLeastOneList <String[]> [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 This command asserts passed parameters.
 It takes a hashtable, normally
 `$PSBoundParameters`.
-There are two parameter sets for this command.
+There are three parameter sets for this command.
 
 >There is no built in logic to validate against parameters sets for DSC
 >so this can be used instead to validate the parameters that were set in
@@ -39,6 +46,11 @@ Assert that required parameters has been specified, and throws an exception
 if not.
 Optionally it can be specified that parameters are only required
 if a specific parameter has been passed.
+
+**AtLeastOne**
+
+Assert that at least one parameter from the specified list has been bound,
+and throws an exception if none are present.
 
 ## EXAMPLES
 
@@ -76,12 +88,78 @@ of the required parameters are not.
 
 ### EXAMPLE 4
 ```
-Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('PBStartPortRange', 'PBEndPortRange') -RequiredBehavior 'AtLeastOnce'
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('PBStartPortRange', 'PBEndPortRange') -RequiredBehavior 'Any'
 ```
 
-Throws an exception if at least one of the two parameters are not specified.
+Throws an exception if any of the two parameters are not present.
+
+### EXAMPLE 5
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('PBStartPortRange', 'PBEndPortRange') -RequiredBehavior 'All'
+```
+
+Throws an exception if all of the specified parameters are not present.
+
+### EXAMPLE 6
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -AtLeastOneList @('Severity', 'MessageId')
+```
+
+Throws an exception if none of the parameters 'Severity' or 'MessageId' are specified.
+
+### EXAMPLE 7
+```
+$assertBoundParameterParameters = @{
+    BoundParameterList = $PSBoundParameters
+    MutuallyExclusiveList1 = @(
+        'Severity'
+    )
+    MutuallyExclusiveList2 = @(
+        'MessageId'
+    )
+    IfEqualParameterList = @{
+        Ensure = 'Present'
+    }
+}
+Assert-BoundParameter @assertBoundParameterParameters
+```
+
+This example throws an exception if `$PSBoundParameters` contains both
+the parameters `Severity` and `MessageId` and the parameter `Ensure` has
+the value `Present`.
+
+### EXAMPLE 8
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('Property2', 'Property3') -IfEqualParameterList @{ Property1 = 'SpecificValue' }
+```
+
+Throws an exception if the parameter 'Property1' has the value 'SpecificValue'
+and either of the required parameters are not specified.
+
+### EXAMPLE 9
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -AtLeastOneList @('Severity', 'MessageId') -IfEqualParameterList @{ Ensure = 'Present' }
+```
+
+Throws an exception if the parameter 'Ensure' has the value 'Present' and
+none of the parameters 'Severity' or 'MessageId' are specified.
 
 ## PARAMETERS
+
+### -AtLeastOneList
+An array of parameter names where at least one must be bound.
+
+```yaml
+Type: String[]
+Parameter Sets: AtLeastOne
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -BoundParameterList
 The parameters that should be evaluated against the mutually exclusive
@@ -95,6 +173,24 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IfEqualParameterList
+A hashtable of parameter names and their expected values.
+The assertion will
+only be performed if all the specified parameters in the BoundParameterList
+have the exact values specified in this hashtable.
+
+```yaml
+Type: Hashtable
+Parameter Sets: (All)
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
