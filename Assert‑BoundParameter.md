@@ -1,6 +1,5 @@
 ## SYNOPSIS
-Throws an error if there is a bound parameter that exists in both the
-mutually exclusive lists.
+Asserts that bound parameters meet specified validation rules.
 
 ## SYNTAX
 
@@ -18,6 +17,12 @@ Assert-BoundParameter -BoundParameterList <Hashtable> -RequiredParameter <String
  [<CommonParameters>]
 ```
 
+### NotAllowed
+```
+Assert-BoundParameter -BoundParameterList <Hashtable> [-IfParameterPresent <Object>] -NotAllowedList <String[]>
+ [<CommonParameters>]
+```
+
 ### AtLeastOne
 ```
 Assert-BoundParameter -BoundParameterList <Hashtable> [-IfParameterPresent <Object>] -AtLeastOneList <String[]>
@@ -28,11 +33,12 @@ Assert-BoundParameter -BoundParameterList <Hashtable> [-IfParameterPresent <Obje
 This command asserts passed parameters.
 It takes a hashtable, normally
 `$PSBoundParameters`.
-There are three parameter sets for this command.
 
 >There is no built in logic to validate against parameters sets for DSC
 >so this can be used instead to validate the parameters that were set in
 >the configuration.
+
+Parameter sets:
 
 **MutuallyExclusiveParameters**
 
@@ -51,6 +57,11 @@ if a specific parameter has been passed.
 
 Assert that at least one parameter from the specified list has been bound,
 and throws an exception if none are present.
+
+**NotAllowed**
+
+Assert that none of the parameters from the specified list have been bound,
+and throws an exception if any are present.
 
 ## EXAMPLES
 
@@ -144,6 +155,21 @@ Assert-BoundParameter -BoundParameterList $PSBoundParameters -AtLeastOneList @('
 Throws an exception if the parameter 'Ensure' has the value 'Present' and
 none of the parameters 'Severity' or 'MessageId' are specified.
 
+### EXAMPLE 10
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -NotAllowedList @('Parameter1', 'Parameter2')
+```
+
+Throws an exception if any of the parameters 'Parameter1' or 'Parameter2' are specified.
+
+### EXAMPLE 11
+```
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -NotAllowedList @('Parameter1', 'Parameter2') -IfParameterPresent @{ Ensure = 'Absent' }
+```
+
+Throws an exception if the parameter 'Ensure' has the value 'Absent' and
+any of the parameters 'Parameter1' or 'Parameter2' are specified.
+
 ## PARAMETERS
 
 ### -AtLeastOneList
@@ -224,6 +250,21 @@ same time as those in MutuallyExclusiveList1.
 ```yaml
 Type: String[]
 Parameter Sets: MutuallyExclusiveParameters
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NotAllowedList
+An array of parameter names that are not allowed to be bound.
+
+```yaml
+Type: String[]
+Parameter Sets: NotAllowed
 Aliases:
 
 Required: True
