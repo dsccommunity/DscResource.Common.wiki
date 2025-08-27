@@ -7,21 +7,21 @@ mutually exclusive lists.
 ### MutuallyExclusiveParameters
 ```
 Assert-BoundParameter -BoundParameterList <Hashtable> -MutuallyExclusiveList1 <String[]>
- -MutuallyExclusiveList2 <String[]> [-IfEqualParameterList <Hashtable>] 
+ -MutuallyExclusiveList2 <String[]> [-IfParameterPresent <Object>] 
  [<CommonParameters>]
 ```
 
 ### RequiredParameter
 ```
 Assert-BoundParameter -BoundParameterList <Hashtable> -RequiredParameter <String[]>
- [-RequiredBehavior <BoundParameterBehavior>] [-IfParameterPresent <String[]>]
- [-IfEqualParameterList <Hashtable>] [<CommonParameters>]
+ [-RequiredBehavior <BoundParameterBehavior>] [-IfParameterPresent <Object>]
+ [<CommonParameters>]
 ```
 
 ### AtLeastOne
 ```
-Assert-BoundParameter -BoundParameterList <Hashtable> [-IfEqualParameterList <Hashtable>]
- -AtLeastOneList <String[]> [<CommonParameters>]
+Assert-BoundParameter -BoundParameterList <Hashtable> [-IfParameterPresent <Object>] -AtLeastOneList <String[]>
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -117,7 +117,7 @@ $assertBoundParameterParameters = @{
     MutuallyExclusiveList2 = @(
         'MessageId'
     )
-    IfEqualParameterList = @{
+    IfParameterPresent = @{
         Ensure = 'Present'
     }
 }
@@ -130,7 +130,7 @@ the value `Present`.
 
 ### EXAMPLE 8
 ```
-Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('Property2', 'Property3') -IfEqualParameterList @{ Property1 = 'SpecificValue' }
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -RequiredParameter @('Property2', 'Property3') -IfParameterPresent @{ Property1 = 'SpecificValue' }
 ```
 
 Throws an exception if the parameter 'Property1' has the value 'SpecificValue'
@@ -138,7 +138,7 @@ and either of the required parameters are not specified.
 
 ### EXAMPLE 9
 ```
-Assert-BoundParameter -BoundParameterList $PSBoundParameters -AtLeastOneList @('Severity', 'MessageId') -IfEqualParameterList @{ Ensure = 'Present' }
+Assert-BoundParameter -BoundParameterList $PSBoundParameters -AtLeastOneList @('Severity', 'MessageId') -IfParameterPresent @{ Ensure = 'Present' }
 ```
 
 Throws an exception if the parameter 'Ensure' has the value 'Present' and
@@ -179,33 +179,20 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -IfEqualParameterList
-A hashtable of parameter names and their expected values.
-The assertion will
-only be performed if all the specified parameters in the BoundParameterList
-have the exact values specified in this hashtable.
-
-```yaml
-Type: Hashtable
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -IfParameterPresent
 One or more parameter names that if specified will trigger the evaluation.
 If neither of the parameter names has been specified the evaluation of required
 parameters are not made.
 
+This parameter can also accept a hashtable of parameter names and their expected
+values.
+The assertion will only be performed if all the specified parameters in
+the BoundParameterList have the exact values specified in this hashtable.
+
 ```yaml
-Type: String[]
-Parameter Sets: RequiredParameter
-Aliases:
+Type: Object
+Parameter Sets: (All)
+Aliases: IfEqualParameterList
 
 Required: False
 Position: Named
