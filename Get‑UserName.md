@@ -1,5 +1,5 @@
 ## SYNOPSIS
-Returns the user name cross-plattform.
+Returns the user name cross-platform.
 
 ## SYNTAX
 
@@ -8,12 +8,12 @@ Get-UserName [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Returns the current user name cross-plattform.
+Returns the current user name cross-platform.
 The variable `$env:USERNAME`
 does not exist cross-platform which hinders development and testing on
 macOS and Linux.
 Instead this command can be used to get the user name
-cross-plattform.
+cross-platform.
 
 ## EXAMPLES
 

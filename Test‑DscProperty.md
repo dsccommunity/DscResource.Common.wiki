@@ -89,7 +89,7 @@ Accept wildcard characters: False
 ```
 
 ### -InputObject
-Specifies the object that should be tested for existens of the specified
+Specifies the object that should be tested for existence of the specified
 property.
 
 ```yaml
