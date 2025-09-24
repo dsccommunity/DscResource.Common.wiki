@@ -65,7 +65,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-If specified, returns the error record instead of throwing it.
+If specified, returns the exception instead of throwing it.
 
 ```yaml
 Type: SwitchParameter
