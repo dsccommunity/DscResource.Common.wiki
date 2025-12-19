@@ -17,6 +17,7 @@
 - [Get-DscProperty](Get‑DscProperty)
 - [Get-EnvironmentVariable](Get‑EnvironmentVariable)
 - [Get-FileProductVersion](Get‑FileProductVersion)
+- [Get-FileVersion](Get‑FileVersion)
 - [Get-LocalizedData](Get‑LocalizedData)
 - [Get-LocalizedDataForInvariantCulture](Get‑LocalizedDataForInvariantCulture)
 - [Get-PSModulePath](Get‑PSModulePath)

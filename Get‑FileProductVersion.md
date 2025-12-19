@@ -42,9 +42,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
+### None.
 ## OUTPUTS
 
-### System.Version
+### `System.Version`
+### Returns the product version as a System.Version object.
 ## NOTES
 
 ## RELATED LINKS
